@@ -1,0 +1,61 @@
+<div class="container">
+  <!-- ЗАГОЛОВОК с информацией о выбранных элементах -->
+  <div class="header">
+    <h2>Выбери чтобы ты захотел бы изучить?</h2>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-label">Количество выбранных:</span>
+        <span class="stat-value">{{ selectedCount() }}</span>
+      </div>
+      
+      <div class="stat-item">
+        <span class="stat-label">Всего очков:</span>
+        <span class="stat-value">{{ totalPoints() }}</span>
+      </div>
+      
+      <div class="stat-item">
+        <span class="stat-label">Максимум очков:</span>
+        <span class="stat-value">{{ maxPossiblePoints() }}</span>
+      </div>
+      
+      <div class="stat-item">
+        <span class="stat-label">Прогресс:</span>
+        <span class="stat-value">{{ pointsPercentage() }}%</span>
+      </div>
+    </div>
+    
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="pointsPercentage()"></div>
+    </div>
+  </div>
+
+  <!-- Ссылка на главную и кнопки управления -->
+  <div class="nav-section">
+    <a routerLink="/" class="back-link">← Вернуться на главную</a>
+    
+    <div class="action-buttons">
+      <button class="action-btn select-all" (click)="selectAll()">Выбрать все</button>
+      <button class="action-btn deselect-all" (click)="deselectAll()">Сбросить</button>
+    </div>
+  </div>
+
+  <!-- Меню с чекбоксами и очками -->
+  <div class="menu">
+    <h3>Пункты меню:</h3>
+    
+    @for (item of menuItems(); track item.id) {
+      <div class="menu-item">
+        <label>
+          <input 
+            type="checkbox"
+            [checked]="item.checked"
+            (change)="onCheckboxChange(item)"
+          >
+          <span class="item-label">{{ item.label }}</span>
+          <span class="item-points">{{ item.points }} очков</span>
+        </label>
+      </div>
+    }
+  </div>
+</div>
